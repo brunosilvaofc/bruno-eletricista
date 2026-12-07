@@ -9,7 +9,7 @@ export const contato = {
   ddi: "55",
 
   // Nome do perfil, com ou sem @. Não coloque o endereço completo do Instagram.
-  instagram: "@bruno.eletricista.ofc",
+  instagram: "@eletricistabrunofc",
 
   cidade: "Rio de Janeiro",
   // Complemento da área atendida, sem o "e" inicial. Use "" para mostrar só a cidade.
