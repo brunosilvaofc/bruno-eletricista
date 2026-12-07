@@ -11,7 +11,7 @@ export function whatsappLink(message: string) {
 }
 
 export const business = {
-  name: "Bruno Eletricista",
+  name: "Eletricista Bruno",
   phone: contato.telefone,
   phoneHref: `tel:+${phoneNumber}`,
   whatsappBaseHref,

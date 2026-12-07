@@ -8,7 +8,7 @@ import './globals.css'
 const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" });
 
 export const metadata: Metadata = {
-  title: `${business.name} | Serviços elétricos | ${business.city}`,
+  title: `${business.name} | Serviços elétricos`,
   description: `Instalação, manutenção e reparos elétricos para sua casa ou empresa. Área de atendimento: ${business.location}. Fale com Bruno: ${business.phone}. ${business.hours}.`,
   keywords: ['eletricista', 'serviços elétricos', 'instalação elétrica', business.city, business.region, 'reparos elétricos'].filter(Boolean),
 }
