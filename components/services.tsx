@@ -44,7 +44,7 @@ export function Services() {
   return (
     <section id="servicos" className="services-section" aria-labelledby="services-title">
       <div className="section-shell">
-        <div className="section-heading">
+        <div className="section-heading" data-reveal>
           <p className="section-eyebrow">O que eu faço</p>
           <h2 id="services-title" className="section-title">Uma solução para cada necessidade.</h2>
           <p className="section-description">
@@ -52,8 +52,8 @@ export function Services() {
           </p>
         </div>
         <div className="services-grid">
-          {services.map(({ icon: Icon, title, description, items }) => (
-            <article className="service-card" key={title}>
+          {services.map(({ icon: Icon, title, description, items }, index) => (
+            <article className="service-card" key={title} data-reveal data-reveal-delay={index % 3}>
               <div className="service-icon"><Icon size={28} strokeWidth={1.7} aria-hidden="true" /></div>
               <h3>{title}</h3>
               <p>{description}</p>

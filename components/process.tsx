@@ -22,14 +22,14 @@ export function Process() {
   return (
     <section id="como-funciona" className="process-section" aria-labelledby="process-title">
       <div className="section-shell">
-        <div className="section-heading">
+        <div className="section-heading" data-reveal>
           <p className="section-eyebrow">Simples, do primeiro contato à solução</p>
           <h2 id="process-title" className="section-title">Vamos resolver isso juntos.</h2>
           <p className="section-description">Você fala diretamente com quem vai cuidar do serviço.</p>
         </div>
         <div className="process-grid">
-          {steps.map(({ icon: Icon, title, description }) => (
-            <article className="process-step" key={title}>
+          {steps.map(({ icon: Icon, title, description }, index) => (
+            <article className="process-step" key={title} data-reveal data-reveal-delay={index}>
               <div className="process-icon"><Icon size={28} strokeWidth={1.7} aria-hidden="true" /></div>
               <h3>{title}</h3>
               <p>{description}</p>

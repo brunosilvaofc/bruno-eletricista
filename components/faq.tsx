@@ -32,7 +32,7 @@ export function FAQ() {
   return (
     <section id="duvidas" className="faq-section" aria-labelledby="faq-title">
       <div className="section-shell faq-layout">
-        <div className="faq-intro">
+        <div className="faq-intro" data-reveal>
           <p className="section-eyebrow">Dúvidas frequentes</p>
           <h2 id="faq-title" className="section-title">Tudo claro antes de começar.</h2>
           <p className="section-description">Encontre aqui as respostas para organizar seu atendimento com tranquilidade.</p>
@@ -40,7 +40,7 @@ export function FAQ() {
             <MessageCircle size={20} aria-hidden="true" /> Tire sua dúvida comigo
           </a>
         </div>
-        <div className="faq-list">
+        <div className="faq-list" data-reveal data-reveal-delay="1">
           {questions.map(({ question, answer }, index) => (
             <details className="faq-item" key={question} name="service-faq" open={index === 0}>
               <summary><span>{question}</span><Plus size={20} aria-hidden="true" /></summary>

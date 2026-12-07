@@ -35,7 +35,7 @@ export function Contact() {
       aria-labelledby="contact-title"
     >
       <div className="section-shell contact-layout">
-        <div className="contact-content">
+        <div className="contact-content" data-reveal>
           <p className="section-eyebrow">
             <span /> VAMOS CONVERSAR
           </p>
@@ -87,6 +87,8 @@ export function Contact() {
         </div>
         <form
           className="quote-form"
+          data-reveal
+          data-reveal-delay="1"
           action={business.whatsappBaseHref}
           method="get"
           target="_blank"

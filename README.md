@@ -41,6 +41,12 @@ Com `npm run dev`, salve o arquivo para ver a atualização. Para atualizar o si
 
 O retrato foi criado com Imagegen nativo e convertido para WebP com transparência. Prompt utilizado: “Retrato comercial fotorrealista de um eletricista sorridente, genérico, enquadrado do capacete até as coxas, com capacete amarelo, camisa cinza, macacão azul-marinho e alicate isolado, iluminação suave, fundo transparente e sem texto ou marcas.”
 
+## Animações
+
+As entradas e os efeitos visuais ficam no bloco de movimento ao final de `app/globals.css`. O componente `components/motion-effects.tsx` revela os elementos com `data-reveal` uma única vez ao entrar na tela; `data-reveal-delay="1"` e `"2"` criam intervalos curtos entre cartões.
+
+Os efeitos de abertura terminam em poucos segundos. A preferência de movimento reduzido do dispositivo é respeitada, e o conteúdo continua disponível sem JavaScript. Navegação por teclado e por âncoras revela o conteúdo imediatamente.
+
 ## Verificação
 
 ```sh

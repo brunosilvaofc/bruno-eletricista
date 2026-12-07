@@ -177,8 +177,9 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px soli
 .hero .section-eyebrow { font-size: .75rem; letter-spacing: .09em; margin-bottom: 23px; }
 .hero .section-eyebrow::before { background: #b47e00; }
 .hero h1 { font-size: clamp(3rem, 4.7vw, 4.4rem); font-weight: 800; line-height: 1.05; letter-spacing: -.055em; margin: 0 0 28px; }
-.hero h1 span { position: relative; white-space: nowrap; }
-.hero h1 span::after { content: ''; position: absolute; height: .17em; background: #fff9df; left: 0; right: -4px; bottom: .02em; z-index: -1; transform: rotate(-1deg); }
+.hero-title-line { display: inline-block; max-width: 100%; }
+.hero-highlight { position: relative; isolation: isolate; white-space: nowrap; }
+.hero-highlight::after { content: ''; position: absolute; height: .17em; background: #fff9df; left: 0; right: -4px; bottom: .02em; z-index: -1; transform: rotate(-1deg); transform-origin: left center; }
 .hero-description { max-width: 420px; font-size: 1.0625rem; line-height: 1.75; margin: 0 0 31px; color: #283435; }
 .hero-actions { display: flex; align-items: center; gap: 25px; }
 .hero-call { display: inline-flex; gap: 10px; align-items: center; font-size: .875rem; font-weight: 600; white-space: nowrap; }
@@ -476,4 +477,166 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px soli
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* Motion: short introductions, one-time scroll reveals, and tactile details. */
+:root { --motion-ease: cubic-bezier(.22, 1, .36, 1); }
+.hero-bolt-outline, .seal-ring { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.hero-bolt-trace { opacity: 0; stroke: #fff; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: .09 .91; }
+
+[data-reveal] {
+  --reveal-delay: 0ms;
+  transition: opacity .7s var(--motion-ease) var(--reveal-delay), translate .7s var(--motion-ease) var(--reveal-delay), transform .3s var(--motion-ease), border-color .3s, box-shadow .3s, background-color .3s;
+}
+[data-reveal-delay="1"] { --reveal-delay: 90ms; }
+[data-reveal-delay="2"] { --reveal-delay: 180ms; }
+[data-reveal][data-reveal-instant] { transition: none !important; }
+
+.button { position: relative; isolation: isolate; overflow: hidden; }
+.button::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  top: -80%; bottom: -80%; left: -60%; width: 45%;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent, #ffffff30, transparent);
+  transform: skewX(-22deg);
+}
+.desktop-nav a { position: relative; }
+.desktop-nav a:hover { border-color: transparent; }
+.desktop-nav a::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 5px;
+  height: 2px; background: var(--navy); scale: 0 1; transform-origin: left center;
+  transition: scale .35s var(--motion-ease);
+}
+.desktop-nav a:is(:hover, :focus-visible)::after { scale: 1 1; }
+.service-card { position: relative; isolation: isolate; }
+.service-card::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  border-radius: inherit; opacity: 0;
+  background: linear-gradient(135deg, #fff5d5, transparent 55%);
+  transition: opacity .35s;
+}
+.service-card:is(:hover, :focus-within)::before { opacity: 1; }
+.service-icon svg, .service-link svg, .social-links svg { transition: transform .4s var(--motion-ease); }
+.hero-seal { transition: rotate .65s var(--motion-ease), scale .65s var(--motion-ease); }
+.hero-location, .about-visual-badge { transition: translate .5s var(--motion-ease), box-shadow .5s; }
+.quote-form:focus-within { border-color: #d9bc59; box-shadow: 0 16px 50px #80610915; }
+.contact-content .section-title span {
+  text-decoration: none;
+  background-image: linear-gradient(var(--yellow), var(--yellow));
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: 100% 5px;
+  padding-bottom: 5px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+@keyframes soft-enter {
+  from { opacity: 0; translate: 0 18px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes portrait-enter {
+  from { opacity: .65; translate: 0 22px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes seal-enter {
+  from { opacity: 0; scale: .84; rotate: -22deg; }
+  to { opacity: 1; scale: 1; rotate: 0deg; }
+}
+@keyframes marker-draw {
+  from { scale: 0 1; }
+  80% { scale: 1.015 1; }
+  to { scale: 1 1; }
+}
+@keyframes underline-draw {
+  from { background-size: 0% 5px; }
+  to { background-size: 100% 5px; }
+}
+@keyframes line-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes energy-trace {
+  0% { stroke-dashoffset: 1; opacity: 0; }
+  12%, 75% { opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes lightning-glow {
+  0%, 100% { filter: drop-shadow(0 0 0 transparent); }
+  45% { filter: drop-shadow(0 0 6px #ffc400aa); }
+}
+@keyframes button-shine {
+  0% { translate: 0 0; opacity: 0; }
+  20% { opacity: 1; }
+  100% { translate: 400% 0; opacity: 0; }
+}
+@keyframes halo-arrive {
+  from { opacity: .2; scale: .85; }
+  to { opacity: 1; scale: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .header-inner { animation: soft-enter .7s var(--motion-ease) .05s backwards; }
+  .hero-content > .section-eyebrow { animation: soft-enter .7s var(--motion-ease) .12s backwards; }
+  .hero-title-line { animation: soft-enter .85s var(--motion-ease) .22s backwards; }
+  .hero-title-line:nth-of-type(2) { animation-delay: .34s; }
+  .hero-title-line:nth-of-type(3) { animation-delay: .46s; }
+  .hero-highlight::after { animation: marker-draw .9s var(--motion-ease) .95s backwards; }
+  .hero-description { animation: soft-enter .8s var(--motion-ease) .5s backwards; }
+  .hero-actions { animation: soft-enter .8s var(--motion-ease) .62s backwards; }
+  .hero-benefits > div { animation: soft-enter .75s var(--motion-ease) .74s backwards; }
+  .hero-benefits > div:nth-child(2) { animation-delay: .84s; }
+  .hero-benefits > div:nth-child(3) { animation-delay: .94s; }
+  .hero-person { animation: portrait-enter 1.1s var(--motion-ease) .16s backwards; }
+  .hero-halo { animation: halo-arrive 1.8s var(--motion-ease) .2s backwards; }
+  .hero-seal { animation: seal-enter 1s var(--motion-ease) .65s backwards; }
+  .seal-ring { animation: line-draw 1.3s var(--motion-ease) 1s backwards; }
+  .seal-lightning { animation: lightning-glow 1.4s ease-out 1.5s; }
+  .hero-location { animation: soft-enter .9s var(--motion-ease) .9s backwards; }
+  .hero-bolt-outline { animation: line-draw 2s var(--motion-ease) .4s backwards; }
+  .hero-bolt-trace { animation: energy-trace 1.8s ease-in-out 1.8s; }
+  .floating-whatsapp { animation: soft-enter .8s var(--motion-ease) 1.2s backwards; }
+
+  [data-reveal-state="pending"] { opacity: 0; translate: 0 24px; }
+  [data-reveal-state="visible"] { opacity: 1; translate: 0 0; }
+  [data-reveal-state="visible"]:not([data-reveal-instant]) .section-eyebrow::before,
+  [data-reveal-state="visible"]:not([data-reveal-instant]) .section-eyebrow::after {
+    transform-origin: left center;
+    animation: marker-draw .65s var(--motion-ease) .15s backwards;
+  }
+  .contact-content[data-reveal-state="visible"]:not([data-reveal-instant]) .section-title span {
+    animation: underline-draw .9s var(--motion-ease) .35s backwards;
+  }
+  .process-step[data-reveal-state="visible"]:not([data-reveal-instant])::after {
+    transform-origin: left center;
+    animation: marker-draw .9s var(--motion-ease) .3s backwards;
+  }
+  .about-visual[data-reveal-state="visible"]:not([data-reveal-instant]) .about-visual-badge {
+    animation: soft-enter .8s var(--motion-ease) .4s backwards;
+  }
+  .button:active { transform: translateY(0) scale(.98); }
+  .button:focus-visible::after { animation: button-shine .7s ease-out; }
+  .faq-item[open] > p { animation: soft-enter .3s var(--motion-ease); }
+  .mobile-nav:not([hidden]) { animation: soft-enter .3s var(--motion-ease); }
+
+  /* Never delay keyboard access behind an entrance effect. */
+  .header-inner:focus-within, .hero-actions:focus-within, .floating-whatsapp:focus-visible,
+  [data-reveal]:focus-within, [data-reveal-instant] { opacity: 1; translate: none; animation: none !important; }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .button:hover::after { animation: button-shine .7s ease-out; }
+  .service-card:is(:hover, :focus-within) .service-icon svg { transform: rotate(-7deg) scale(1.1); }
+  .service-link:hover svg { transform: rotate(-8deg); }
+  .hero-seal:hover { rotate: -5deg; scale: 1.035; }
+  .hero-location:hover, .about-visual-badge:hover { translate: 0 -5px; box-shadow: 0 15px 35px #101e2c25; }
+  .social-links a:hover svg { transform: translateY(-2px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] { opacity: 1 !important; translate: none !important; }
+  .hero-bolt-outline, .seal-ring { stroke-dashoffset: 0; }
+  .hero-bolt-trace { display: none; }
 }
