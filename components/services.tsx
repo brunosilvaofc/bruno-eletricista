@@ -1,116 +1,78 @@
-"use client"
-
-import { Plug, Lightbulb, Zap, Wrench, Home, Building2 } from "lucide-react"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { motion, Variants } from "framer-motion" // Importamos "Variants" aqui
+import { Cable, Check, HousePlug, Lightbulb, MessageCircle, Plug, ShowerHead, Zap } from "lucide-react"
+import { whatsappLink } from "@/lib/site"
 
 const services = [
   {
     icon: Plug,
-    title: "Tomadas e Interruptores",
-    description: "Instalação, substituição e manutenção de tomadas, interruptores e extensões elétricas.",
+    title: "Tomadas e interruptores",
+    description: "Mais praticidade nos ambientes, com pontos elétricos bem instalados e conexões seguras.",
+    items: ["Instalação de novos pontos", "Troca de tomadas e interruptores", "Manutenção de conexões"],
   },
   {
     icon: Lightbulb,
     title: "Iluminação",
-    description: "Instalação de lustres, luminárias, spots, fitas LED e sistemas de iluminação em geral.",
+    description: "A luz certa transforma sua casa ou seu comércio. Cuide de cada ambiente com uma boa instalação.",
+    items: ["Lustres e luminárias", "Spots e fitas de LED", "Substituição de iluminação"],
   },
   {
     icon: Zap,
-    title: "Quadro Elétrico",
-    description: "Montagem, organização e manutenção de quadros de distribuição elétrica.",
+    title: "Quadros elétricos",
+    description: "Organização e manutenção do quadro de distribuição para uma instalação mais confiável.",
+    items: ["Montagem de quadros", "Organização dos circuitos", "Manutenção da distribuição"],
   },
   {
-    icon: Wrench,
-    title: "Chuveiros Elétricos",
-    description: "Instalação e manutenção de chuveiros elétricos de todas as marcas e potências.",
+    icon: ShowerHead,
+    title: "Chuveiros elétricos",
+    description: "Do chuveiro novo à manutenção do atual, atenção à instalação e à compatibilidade elétrica.",
+    items: ["Instalação e substituição", "Manutenção do chuveiro", "Avaliação das conexões"],
   },
   {
-    icon: Home,
-    title: "Instalação Padrão Light",
-    description: "Adequação e instalação de entrada de energia conforme padrões da concessionária.",
+    icon: HousePlug,
+    title: "Padrão de entrada Light",
+    description: "Instalação e adequação da entrada de energia, considerando as exigências da concessionária.",
+    items: ["Instalação do padrão", "Adequação da entrada", "Avaliação do serviço necessário"],
   },
   {
-    icon: Building2,
-    title: "Fiação e Rede Elétrica",
-    description: "Substituição de fiação antiga, passagem de novos circuitos e ampliação de rede.",
+    icon: Cable,
+    title: "Fiação e novos circuitos",
+    description: "Uma rede elétrica preparada para a rotina do imóvel e para as mudanças que você planeja.",
+    items: ["Substituição de fiação antiga", "Passagem de novos circuitos", "Ampliação da rede elétrica"],
   },
 ]
 
-// Tipando explicitamente como Variants para o TypeScript aceitar o "easeOut"
-const containerVariants: Variants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.1,
-    },
-  },
-}
-
-// Tipando explicitamente como Variants para sumir o erro ts(2769)
-const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, ease: "easeOut" },
-  },
-}
-
 export function Services() {
   return (
-    <section id="servicos" className="py-20 md:py-28 bg-background overflow-hidden">
-      <div className="container mx-auto px-4">
-        
-        <motion.div 
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
-        >
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4 text-balance">
-            Soluções Elétricas Completas
-          </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto text-pretty">
-            Oferecemos uma ampla gama de serviços elétricos para residências e comércios, sempre com qualidade e
-            segurança.
+    <section id="servicos" className="services-section" aria-labelledby="services-title">
+      <div className="section-shell">
+        <div className="section-heading">
+          <p className="section-eyebrow">O que eu faço</p>
+          <h2 id="services-title" className="section-title">Uma solução para cada necessidade.</h2>
+          <p className="section-description">
+            Instalação, manutenção e reparos elétricos para deixar sua casa ou seu negócio funcionando bem.
           </p>
-        </motion.div>
-
-        <motion.div 
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-50px" }}
-        >
-          {services.map((service, index) => {
-            const MotionCard = motion(Card)
-            
-            return (
-              <MotionCard
-                key={index}
-                className="group hover:shadow-lg transition-all duration-300 border-border hover:border-primary/50 bg-card"
-                variants={itemVariants}
-                whileHover={{ y: -4, transition: { duration: 0.2 } }}
+        </div>
+        <div className="services-grid">
+          {services.map(({ icon: Icon, title, description, items }) => (
+            <article className="service-card" key={title}>
+              <div className="service-icon"><Icon size={28} strokeWidth={1.7} aria-hidden="true" /></div>
+              <h3>{title}</h3>
+              <p>{description}</p>
+              <ul className="service-list">
+                {items.map((item) => (
+                  <li key={item}><Check size={15} aria-hidden="true" /><span>{item}</span></li>
+                ))}
+              </ul>
+              <a
+                className="service-link"
+                href={whatsappLink(`Olá, Bruno! Gostaria de um orçamento para ${title.toLowerCase()}.`)}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Solicitar orçamento para ${title.toLowerCase()} pelo WhatsApp`}
               >
-                <CardHeader>
-                  <div className="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-4 group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
-                    <service.icon className="w-7 h-7 text-primary group-hover:text-primary-foreground" />
-                  </div>
-                  <CardTitle className="text-xl text-card-foreground">{service.title}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <CardDescription className="text-base text-muted-foreground">{service.description}</CardDescription>
-                </CardContent>
-              </MotionCard>
-            )
-          })}
-        </motion.div>
-
-        <div className="mt-12 text-center">
+                Solicitar orçamento <MessageCircle size={18} aria-hidden="true" />
+              </a>
+            </article>
+          ))}
         </div>
       </div>
     </section>

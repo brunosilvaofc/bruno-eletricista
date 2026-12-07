@@ -1,68 +1,18 @@
-import Image from "next/image"
-import Link from "next/link"
-import { Instagram, Phone } from "lucide-react"
+import { Instagram, MapPin, MessageCircle, Phone, Zap } from "lucide-react"
+import { BrandWhite } from "@/components/brandwhite"
+import { business } from "@/lib/site"
 
 export function Footer() {
-  const currentYear = new Date().getFullYear()
-
   return (
-    <footer className="bg-secondary py-12">
-      <div className="container mx-auto px-4">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-8">
-          <div className="flex flex-col items-center md:items-start gap-4">
-            <Image
-              src="/images/logo.png"
-              alt="Bruno Eletricista"
-              width={150}
-              height={50}
-              className="h-14 w-auto"
-            />
-            <p className="text-secondary-foreground/70 text-[10px] text-center md:text-left">
-              "Consagre ao Senhor tudo o que você faz,  
-              <br />
-              e os seus planos serão bem-sucedidos."
-              <br />
-              Provérbios 16.3
-            </p>
-          </div>
-
-          <div className="flex items-center gap-4">
-            <a
-              href="https://wa.me/5521993067569"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center text-primary hover:bg-primary hover:text-primary-foreground transition-colors"
-              aria-label="WhatsApp"
-            >
-              <Phone className="w-5 h-5" />
-            </a>
-            <a
-              href="https://instagram.com/bruno.eletricista.ofc"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center text-primary hover:bg-primary hover:text-primary-foreground transition-colors"
-              aria-label="Instagram"
-            >
-              <Instagram className="w-5 h-5" />
-            </a>
-          </div>
-
-          <div className="flex flex-col items-center md:items-end gap-2">
-            <nav className="flex gap-6 text-sm">
-              <Link href="#inicio" className="text-secondary-foreground/70 hover:text-primary transition-colors">
-                Início
-              </Link>
-              <Link href="#servicos" className="text-secondary-foreground/70 hover:text-primary transition-colors">
-                Serviços
-              </Link>
-              <Link href="#contato" className="text-secondary-foreground/70 hover:text-primary transition-colors">
-                Contato
-              </Link>
-            </nav>
-            <p className="text-secondary-foreground/50 text-sm">© {currentYear} Bruno Eletricista</p>
-          </div>
-        </div>
+    <footer className="site-footer">
+      <div className="section-shell footer-grid">
+        <div className="footer-brand"><BrandWhite /><p>Mais segurança e tranquilidade<br />para o seu dia a dia.</p><div className="social-links"><a href={business.whatsappHref} target="_blank" rel="noopener noreferrer" aria-label="Conversar no WhatsApp"><MessageCircle aria-hidden="true" /></a><a href={business.instagramHref} target="_blank" rel="noopener noreferrer" aria-label="Ver Instagram do Bruno"><Instagram aria-hidden="true" /></a></div></div>
+        <nav aria-label="Links do rodapé"><h3>Explore o site</h3><a href="#inicio">Início</a><a href="#servicos">Serviços</a><a href="#sobre">Sobre o Bruno</a><a href="#como-funciona">Como funciona</a><a href="#duvidas">Dúvidas frequentes</a></nav>
+        <nav aria-label="Serviços do rodapé"><h3>O que eu faço</h3><a href="#servicos">Instalações elétricas</a><a href="#servicos">Iluminação</a><a href="#servicos">Quadros e disjuntores</a><a href="#servicos">Reparos e manutenção</a><a href="#servicos">Padrão de entrada Light</a></nav>
+        <div className="footer-contact"><h3>Fale comigo</h3><a href={business.phoneHref}><Phone aria-hidden="true" />{business.phone}</a><p><MapPin aria-hidden="true" />{business.location}</p><p>{business.hours}</p><a className="footer-budget" href="#contato">Solicitar orçamento</a></div>
       </div>
+      <div className="section-shell footer-bottom"><p>© {new Date().getFullYear()} Bruno Eletricista. Todos os direitos reservados.</p><p><Zap aria-hidden="true" /> Trabalho com cuidado. Serviço com propósito.</p></div>
+      <p className="footer-verse">“Consagre ao Senhor tudo o que você faz, e os seus planos serão bem-sucedidos.” · Provérbios 16.3</p>
     </footer>
   )
 }

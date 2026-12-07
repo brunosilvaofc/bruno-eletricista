@@ -1,60 +1,55 @@
 "use client"
 
-import { useState, useEffect } from "react"
-import Link from "next/link"
-import Image from "next/image"
+import { useEffect, useRef, useState } from "react"
+import { Menu, X } from "lucide-react"
+import { Brand } from "@/components/brand"
+
+const navigation = [
+  { href: "#inicio", label: "Início" },
+  { href: "#servicos", label: "Serviços" },
+  { href: "#sobre", label: "Sobre o Bruno" },
+  { href: "#como-funciona", label: "Como funciona" },
+  { href: "#contato", label: "Contato" },
+]
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
-  // Começa como false para iniciar escondido no topo da página
-  const [isVisible, setIsVisible] = useState(false)
-  const [lastScrollY, setLastScrollY] = useState(0)
+  const toggleRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY
-
-      // Se o menu mobile estiver aberto, mantém o header visível
-      if (isMenuOpen) return
-
-      // Só aparece quando rolar para baixo E passar de 80px do topo.
-      // Se rolar para cima ou voltar ao topo, ele some.
-      if (currentScrollY > lastScrollY && currentScrollY > 80) {
-        setIsVisible(true)
-      } else {
-        setIsVisible(false)
+    if (!isMenuOpen) return
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsMenuOpen(false)
+        toggleRef.current?.focus()
       }
-
-      setLastScrollY(currentScrollY)
     }
-
-    window.addEventListener("scroll", handleScroll, { passive: true })
-
+    const desktop = window.matchMedia("(min-width: 1024px)")
+    const closeOnDesktop = () => { if (desktop.matches) setIsMenuOpen(false) }
+    document.addEventListener("keydown", closeOnEscape)
+    desktop.addEventListener("change", closeOnDesktop)
     return () => {
-      window.removeEventListener("scroll", handleScroll)
+      document.removeEventListener("keydown", closeOnEscape)
+      desktop.removeEventListener("change", closeOnDesktop)
     }
-  }, [lastScrollY, isMenuOpen])
+  }, [isMenuOpen])
 
   return (
-    <header 
-      className={`fixed top-0 left-0 right-0 z-50 bg-secondary/80 backdrop-blur-md transition-transform duration-300 ease-in-out ${
-        isVisible ? "translate-y-0" : "-translate-y-full"
-      }`}
-    >
-      <div className="container mx-auto px-4">
-        <div className="flex items-center justify-center h-16 md:h-20">
-          <Link href="/" className="flex items-center">
-            <Image
-              src="/images/logo.png"
-              alt="Bruno Eletricista"
-              width={180}
-              height={60}
-              className="h-10 md:h-16 w-auto"
-              priority
-            />
-          </Link>
-        </div>    
+    <header className="site-header">
+      <div className="header-inner section-shell">
+        <Brand />
+        <nav className="desktop-nav" aria-label="Navegação principal">
+          {navigation.map((item) => <a key={item.href} href={item.href}>{item.label}</a>)}
+        </nav>
+        <a className="button button-dark header-cta" href="#contato">Pedir orçamento</a>
+        <button ref={toggleRef} className="menu-toggle" type="button" aria-label={isMenuOpen ? "Fechar menu" : "Abrir menu"} aria-expanded={isMenuOpen} aria-controls="mobile-menu" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+          {isMenuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+        </button>
       </div>
+      <nav id="mobile-menu" className="mobile-nav" aria-label="Navegação móvel" hidden={!isMenuOpen}>
+        {navigation.map((item) => <a key={item.href} href={item.href} onClick={() => setIsMenuOpen(false)}>{item.label}</a>)}
+        <a href="#contato" className="button button-dark" onClick={() => setIsMenuOpen(false)}>Pedir orçamento</a>
+      </nav>
     </header>
   )
 }

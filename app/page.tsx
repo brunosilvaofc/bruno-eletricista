@@ -5,17 +5,24 @@ import { About } from "@/components/about"
 import { Contact } from "@/components/contact"
 import { Footer } from "@/components/footer"
 import { WhatsAppButton } from "@/components/whatsapp-button"
+import { Process } from "@/components/process"
+import { FAQ } from "@/components/faq"
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-background">
+    <>
+      <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
       <Header />
-      <Hero />
-      <Services />
-      <About />
-      <Contact />
+      <main id="conteudo">
+        <Hero />
+        <Services />
+        <About />
+        <Process />
+        <FAQ />
+        <Contact />
+      </main>
       <Footer />
       <WhatsAppButton />
-    </main>
+    </>
   )
 }
