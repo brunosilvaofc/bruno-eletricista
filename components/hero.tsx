@@ -120,7 +120,7 @@ export function Hero() {
               <span>{business.location}</span>
             </p>
           </div>
-          <span className="illustration-note">Imagem ilustrativa</span>
+          
         </div>
       </div>
       <svg
