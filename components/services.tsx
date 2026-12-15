@@ -28,7 +28,7 @@ const services = [
   },
   {
     icon: HousePlug,
-    title: "Padrão de entrada Light",
+    title: "Padrão de entrada",
     description: "Instalação e adequação da entrada de energia, considerando as exigências da concessionária.",
     items: ["Instalação do padrão", "Adequação da entrada", "Avaliação do serviço necessário"],
   },

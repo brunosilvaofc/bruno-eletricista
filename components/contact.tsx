@@ -16,7 +16,7 @@ const serviceOptions = [
   "Iluminação",
   "Quadro de distribuição",
   "Chuveiro elétrico",
-  "Padrão de entrada Light",
+  "Padrão de entrada",
   "Fiação e circuitos",
   "Outro serviço / tirar uma dúvida",
 ];

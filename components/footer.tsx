@@ -46,7 +46,7 @@ export function Footer() {
           <a href="#servicos">Iluminação</a>
           <a href="#servicos">Quadros e disjuntores</a>
           <a href="#servicos">Reparos e manutenção</a>
-          <a href="#servicos">Padrão de entrada Light</a>
+          <a href="#servicos">Padrão de entrada</a>
         </nav>
         <div className="footer-contact">
           <h3>Fale comigo</h3>
