@@ -11,7 +11,7 @@ export const contato = {
   // Nome do perfil, com ou sem @. Não coloque o endereço completo do Instagram.
   instagram: "@eletricistabrunofc",
 
-  cidade: "Jaraguá do Sul",
+  cidade: "Jaraguá do Sul, SC",
   // Complemento da área atendida, sem o "e" inicial. Use "" para mostrar só a cidade.
   regiao: "região",
 
