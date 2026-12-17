@@ -16,5 +16,5 @@ export const contato = {
   regiao: "região",
 
   // Texto livre: informe os dias e horários exatamente como deseja exibir.
-  horarios: "Segunda a sábado, das 7h às 19h",
+  horarios: "Segunda a sábado, das 7h às 18h",
 } as const
