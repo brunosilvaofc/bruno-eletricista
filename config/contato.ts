@@ -5,13 +5,13 @@
  */
 export const contato = {
   // Número com DDD, sem o código do país. Pode manter parênteses e hífen.
-  telefone: "(21) 97593-1852",
+  telefone: "(47) 98866-6265",
   ddi: "55",
 
   // Nome do perfil, com ou sem @. Não coloque o endereço completo do Instagram.
   instagram: "@eletricistabrunofc",
 
-  cidade: "Rio de Janeiro",
+  cidade: "Jaraguá do Sul",
   // Complemento da área atendida, sem o "e" inicial. Use "" para mostrar só a cidade.
   regiao: "região",
 
